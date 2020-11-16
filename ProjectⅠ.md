@@ -37,4 +37,4 @@ Briefly describe your implementation.
 Critique your design, pointing out advantages and disadvantages in your design choices.
 -->
 
-现在`next_thread_to_run`的复杂度从`O(1)`涨到了`O(n)`，`n`为`ready_list`的长度。
+现在`next_thread_to_run`的复杂度从`O(1)`涨到了`O(n)`，`n`为`ready_list`的长度，用堆重新写一下能降到`O(lgn)`
