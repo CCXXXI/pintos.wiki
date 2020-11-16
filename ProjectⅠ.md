@@ -1,15 +1,10 @@
 [文档](../blob/master/doc/WWW/pintos.pdf)称应该有个名为`DESIGNDOC`的纯文本文件来描述改了什么，但我想用markdown。
 
-## PRELIMINARIES
+## 序
 
-> If you have any preliminary comments on your submission, notes for
-> the TAs, or extra credit, please give them here.
-
-(This is a sample design document.)
-
-> Please cite any offline or online sources you consulted while
-> preparing your submission, other than the Pintos documentation,
-> course text, and lecture notes.
+目标：
+* [ ] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)
+* [ ] 把FCFS调度改成优先级调度
 
 ## DATA STRUCTURES
 
