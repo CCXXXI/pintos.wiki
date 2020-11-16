@@ -4,7 +4,7 @@
 
 * [ ] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting。
 * [ ] 把FCFS调度改成优先级调度
-  * [ ] `schedule`应选择高优先级线程
+  * [x] `schedule`应选择高优先级线程
   * [ ] 高优先级线程加到ready list时，应抢占
   * [ ] 锁、信号量、条件变量应优先唤醒高优先级线程
   * [ ] 当前线程降低自身优先级后，应yield，与`thread_set_priority`有关
