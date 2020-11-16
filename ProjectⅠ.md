@@ -20,23 +20,23 @@
 A "latch" is a new synchronization primitive.  Acquires block until the first release.  Afterward, all ongoing and future acquires pass immediately.
 
 ```cpp
-    /* Latch. */
-    struct latch 
-      {
-        bool released;              /* Released yet? */
-        struct lock monitor_lock;   /* Monitor lock. */
-        struct condition rel_cond;  /* Signaled when released. */
-      };
+/* Latch. */
+struct latch 
+    {
+    bool released;              /* Released yet? */
+    struct lock monitor_lock;   /* Monitor lock. */
+    struct condition rel_cond;  /* Signaled when released. */
+    };
 ```
 
 Added to struct thread:
 
 ```cpp
-    /* Members for implementing thread_join(). */
-    struct latch ready_to_die;   /* Release when thread about to die. */
-    struct semaphore can_die;    /* Up when thread allowed to die. */
-    struct list children;        /* List of child threads. */
-    list_elem children_elem;     /* Element of `children' list. */
+/* Members for implementing thread_join(). */
+struct latch ready_to_die;   /* Release when thread about to die. */
+struct semaphore can_die;    /* Up when thread allowed to die. */
+struct list children;        /* List of child threads. */
+list_elem children_elem;     /* Element of `children' list. */
 ```
 
 ## ALGORITHMS
