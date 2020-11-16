@@ -1,1 +1,3 @@
-Welcome to the pintos wiki!
+一些笔记。
+
+目录看侧边栏。
