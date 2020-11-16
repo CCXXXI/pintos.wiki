@@ -14,7 +14,7 @@
 
 ## 数据结构
 
-> Copy here the declaration of each new or changed `struct' or `struct' member, global or static variable, `typedef', or enumeration.
+> Copy here the declaration of each new or changed `struct` or `struct` member, global or static variable, `typedef`, or enumeration.
 > Identify the purpose of each in 25 words or less.
 
 A "latch" is a new synchronization primitive.  Acquires block until the first release.  Afterward, all ongoing and future acquires pass immediately.
