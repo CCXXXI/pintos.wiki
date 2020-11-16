@@ -2,7 +2,7 @@
 
 ## 目标
 
-* [ ] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting
+* [x] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting
 * [ ] 把FCFS调度改成优先级调度
   * [x] `schedule`应选择高优先级线程
   * [ ] 高优先级线程加到`ready_list`时，应抢占
