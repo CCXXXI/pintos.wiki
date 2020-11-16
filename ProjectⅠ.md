@@ -1,20 +1,23 @@
 [文档](../blob/master/doc/WWW/pintos.pdf)称应该有个名为`DESIGNDOC`的纯文本文件来描述改了什么，但我想用markdown。
 
-## 序
+## 目标
 
-目标：
-* [ ] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)
+* [ ] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting。
 * [ ] 把FCFS调度改成优先级调度
+  * [ ] `schedule`应选择高优先级线程
+  * [ ] 高优先级线程加到ready list时，应抢占
+  * [ ] 锁、信号量、条件变量应优先唤醒高优先级线程
+  * [ ] 当前线程降低自身优先级后，应yield，与`thread_set_priority`有关
+  * [ ] 需考虑优先级反转，实现优先级捐赠（仅对于锁），与`thread_get_priority`有关
+  * 线程不会修改其它线程的优先级
+* [ ] 实现多级反馈队列
 
-## DATA STRUCTURES
+## 数据结构
 
-> Copy here the declaration of each new or changed `struct' or `struct'
-> member, global or static variable, `typedef', or enumeration.
+> Copy here the declaration of each new or changed `struct' or `struct' member, global or static variable, `typedef', or enumeration.
 > Identify the purpose of each in 25 words or less.
 
-A "latch" is a new synchronization primitive.  Acquires block
-until the first release.  Afterward, all ongoing and future
-acquires pass immediately.
+A "latch" is a new synchronization primitive.  Acquires block until the first release.  Afterward, all ongoing and future acquires pass immediately.
 
 ```cpp
     /* Latch. */
@@ -38,52 +41,24 @@ Added to struct thread:
 
 ## ALGORITHMS
 
-> Briefly describe your implementation of thread_join() and how it
-> interacts with thread termination.
+> Briefly describe your implementation of thread_join() and how it interacts with thread termination.
 
-thread_join() finds the joined child on the thread's list of
-children and waits for the child to exit by acquiring the child's
-ready_to_die latch.  When thread_exit() is called, the thread
-releases its ready_to_die latch, allowing the parent to continue.
+thread_join() finds the joined child on the thread's list of children and waits for the child to exit by acquiring the child's ready_to_die latch.  When thread_exit() is called, the thread releases its ready_to_die latch, allowing the parent to continue.
 
 ## SYNCHRONIZATION
 
-> Consider parent thread P with child thread C.  How do you ensure
-> proper synchronization and avoid race conditions when P calls wait(C)
-> before C exits?  After C exits?  How do you ensure that all resources
-> are freed in each case?  How about when P terminates without waiting,
-> before C exits?  After C exits?  Are there any special cases?
+> Consider parent thread P with child thread C.  How do you ensure proper synchronization and avoid race conditions when P calls wait(C) before C exits?  After C exits?  How do you ensure that all resources are freed in each case?  How about when P terminates without waiting, before C exits?  After C exits?  Are there any special cases?
 
-C waits in thread_exit() for P to die before it finishes its own
-exit, using the can_die semaphore "down"ed by C and "up"ed by P as
-it exits.  Regardless of whether whether C has terminated, there
-is no race on wait(C), because C waits for P's permission before
-it frees itself.
+C waits in thread_exit() for P to die before it finishes its own exit, using the can_die semaphore "down"ed by C and "up"ed by P as it exits.  Regardless of whether whether C has terminated, there is no race on wait(C), because C waits for P's permission before it frees itself.
 
-Regardless of whether P waits for C, P still "up"s C's can_die
-semaphore when P dies, so C will always be freed.  (However,
-freeing C's resources is delayed until P's death.)
+Regardless of whether P waits for C, P still "up"s C's can_die semaphore when P dies, so C will always be freed.  (However, freeing C's resources is delayed until P's death.)
 
-The initial thread is a special case because it has no parent to
-wait for it or to "up" its can_die semaphore.  Therefore, its
-can_die semaphore is initialized to 1.
+The initial thread is a special case because it has no parent to wait for it or to "up" its can_die semaphore.  Therefore, its can_die semaphore is initialized to 1.
 
 ## RATIONALE
 
-> Critique your design, pointing out advantages and disadvantages in
-> your design choices.
+> Critique your design, pointing out advantages and disadvantages in your design choices.
 
-This design has the advantage of simplicity.  Encapsulating most
-of the synchronization logic into a new "latch" structure
-abstracts what little complexity there is into a separate layer,
-making the design easier to reason about.  Also, all the new data
-members are in `struct thread', with no need for any extra dynamic
-allocation, etc., that would require extra management code.
+This design has the advantage of simplicity.  Encapsulating most of the synchronization logic into a new "latch" structure abstracts what little complexity there is into a separate layer, making the design easier to reason about.  Also, all the new data members are in `struct thread', with no need for any extra dynamic allocation, etc., that would require extra management code.
 
-On the other hand, this design is wasteful in that a child thread
-cannot free itself before its parent has terminated.  A parent
-thread that creates a large number of short-lived child threads
-could unnecessarily exhaust kernel memory.  This is probably
-acceptable for implementing kernel threads, but it may be a bad
-idea for use with user processes because of the larger number of
-resources that user processes tend to own.
+On the other hand, this design is wasteful in that a child thread cannot free itself before its parent has terminated.  A parent thread that creates a large number of short-lived child threads could unnecessarily exhaust kernel memory.  This is probably acceptable for implementing kernel threads, but it may be a bad idea for use with user processes because of the larger number of resources that user processes tend to own.
