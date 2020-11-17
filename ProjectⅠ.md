@@ -7,7 +7,7 @@
   * [x] `schedule`应选择高优先级线程
   * [x] 高优先级线程加到`ready_list`时，应抢占
   * [ ] 锁、信号量、条件变量应优先唤醒高优先级线程
-  * [ ] 当前线程降低自身优先级后，应yield，与`thread_set_priority`有关
+  * [x] 当前线程降低自身优先级后，应yield，与`thread_set_priority`有关
   * [ ] 需考虑优先级反转，实现优先级捐赠（仅对于锁），与`thread_get_priority`有关
   * 线程不会修改其它线程的优先级
 * [ ] 实现多级反馈队列
