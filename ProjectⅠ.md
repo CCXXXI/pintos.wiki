@@ -38,7 +38,17 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 现在`next_thread_to_run`的复杂度从`O(1)`涨到了`O(n)`，`n`为`ready_list`的长度，用堆重新写一下应该能降到`O(lgn)`。
 
-### todo
+### 高优先级线程加到`ready_list`时，应抢占
+
+`thread_create`中加上`thread_yield`即可。
+
+### 锁、信号量、条件变量应优先唤醒高优先级线程
+
+### 当前线程降低自身优先级后，应yield，与`thread_set_priority`有关
+
+`thread_set_priority`中加上`thread_yield`即可。
+
+### 需考虑优先级反转，实现优先级捐赠（仅对于锁），与`thread_get_priority`有关
 
 ## 实现多级反馈队列
 
