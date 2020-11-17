@@ -24,6 +24,10 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 `timer_interrupt()`里加个检查，判断`sleep_list`队首（睡醒时间最早的那个）是不是该醒了。
 
+可以用堆重写一下以提升性能。
+
+但是27个tests没有一个是关于`timer_sleep()`的，懒得写了。
+
 ## 把FCFS调度改成优先级调度
 
 ### `schedule`应选择高优先级线程
