@@ -32,7 +32,7 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ### `schedule`应选择高优先级线程
 
-`thread_pop_highest_priority`从`ready_list`中找到优先级最高的线程，移除并返回之。
+`thread_pop_highest_priority`从传入的`LIST`中找到优先级最高的线程，移除并返回之。
 
 `next_thread_to_run`不再使用`list_pop_front`，以`thread_pop_highest_priority`替代之。
 
