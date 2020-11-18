@@ -2,7 +2,7 @@
 
 ## 目标
 
-* [x] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting
+* [x] 重写`timer_sleep()`，避免busy waiting
 * [x] 把FCFS调度改成优先级调度
   * [x] `schedule`应选择高优先级线程
   * [x] 高优先级线程加到`ready_list`时，应抢占
@@ -12,7 +12,7 @@
   * 线程不会修改其它线程的优先级
 * [ ] 实现多级反馈队列
 
-## 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting
+## 重写`timer_sleep()`，避免busy waiting
 
 pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不太适用，还是得用底层的`thread_block`和`thread_unblock`。
 
