@@ -50,11 +50,11 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 最后是条件变量，需要重新实现，把信号量包装一下就行了，两者区别仅在于`sema_up`或者叫`cond_signal`会不会增加存量而已。
 
-### 当前线程降低自身优先级后，应yield，与`thread_set_priority`有关
+### 当前线程降低自身优先级后，应yield
 
 `thread_set_priority`中加上`thread_yield`即可。
 
-### 需考虑优先级反转，实现优先级捐赠（仅对于锁），与`thread_get_priority`有关
+### 需考虑优先级反转，实现优先级捐赠（仅对于锁）
 
 ## 实现多级反馈队列
 
