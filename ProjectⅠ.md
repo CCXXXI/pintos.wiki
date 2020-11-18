@@ -3,12 +3,12 @@
 ## 目标
 
 * [x] 重写[`timer_sleep()`](../blob/master/src/devices/timer.c)，避免busy waiting
-* [ ] 把FCFS调度改成优先级调度
+* [x] 把FCFS调度改成优先级调度
   * [x] `schedule`应选择高优先级线程
   * [x] 高优先级线程加到`ready_list`时，应抢占
   * [x] 锁、信号量、条件变量应优先唤醒高优先级线程
   * [x] 当前线程降低自身优先级后，应yield
-  * [ ] 需考虑优先级反转，实现优先级捐赠（仅对于锁）
+  * [x] 需考虑优先级反转，实现优先级捐赠（仅对于锁）
   * 线程不会修改其它线程的优先级
 * [ ] 实现多级反馈队列
 
@@ -55,6 +55,33 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 `thread_set_priority`中加上`thread_yield`即可。
 
 ### 需考虑优先级反转，实现优先级捐赠（仅对于锁）
+
+`thread`间直接捐赠比较难维护，考虑`thread`捐赠给`lock`，`lock`再捐赠给`thread`。
+
+#### 数据结构
+
+##### `thread` to `lock`：
+* `lock.semaphore.waiters`刚好维护了捐赠者，无需额外记录
+* `thread`加属性`donee`，维护被捐赠者
+* `lock`加属性`priority`，维护最高捐赠额
+
+##### `lock` to `thread`：
+* `thread`加属性`donor`，维护捐赠者
+* `lock.holder`刚好维护了被捐赠者，无需额外记录
+* `thread`加属性`base_priority`，维护无捐赠优先级
+
+#### 函数
+
+* 实现`lock_update_priority` `thread_update_priority`用于更新优先级，二者需要互相调用。
+  * 可以假定不会有循环调用，因为如果有的话必然会有deadlock，而pintos——至少暂时——没实现解除deadlock的方法。
+* `thread_set_priority`要改一下，修改`base_priority`然后调用`thread_update_priority`。
+* `lock_acquire` `lock_try_acquire`的内容拆一下，分成`lock_acquire_fail` `lock_acquire_success`。
+  * `lock_try_acquire`成功则调用`lock_acquire_success`，失败则直接返回。
+  * `lock_acquire`会先调用`lock_try_acquire`，成功则返回，失败则`lock_acquire_fail` `sema_down` `lock_acquire_success`三连。
+* 三处捐赠改变点：
+  * `lock_acquire_fail`实现`thread`对`lock`的捐赠。
+  * `lock_acquire_success`解除`thread`对`lock`的捐赠，实现`lock`对`thread`的捐赠。
+  * `lock_release`解除`lock`对`thread`的捐赠。
 
 ## 实现多级反馈队列
 
