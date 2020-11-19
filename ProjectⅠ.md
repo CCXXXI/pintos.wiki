@@ -87,4 +87,5 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ## 实现多级反馈队列
 
-**todo**
+* `lock_update_priority` `thread_update_priority` `thread_set_priority`在thread_mlfqs`为`true`时直接`return`
+  * 更好的处理可能是让`thread_update_priority`在不同策略下有不同表现，然后上述三个函数在不同策略下有不同调用点——但是写起来太麻烦了，直接`return`效果也差不多
