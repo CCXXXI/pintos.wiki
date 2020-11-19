@@ -62,12 +62,12 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ##### `thread` to `lock`：
 * `lock.semaphore.waiters`刚好维护了捐赠者，无需额外记录
-* `thread`加属性`donee`，维护被捐赠者
+* `thread`加属性`donee`，维护受赠者
 * `lock`加属性`priority`，维护最高捐赠额
 
 ##### `lock` to `thread`：
 * `thread`加属性`donor`，维护捐赠者
-* `lock.holder`刚好维护了被捐赠者，无需额外记录
+* `lock.holder`刚好维护了受赠者，无需额外记录
 * `thread`加属性`base_priority`，维护无捐赠优先级
 
 #### 函数
