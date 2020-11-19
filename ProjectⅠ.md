@@ -3,7 +3,8 @@
 ## 目标
 
 * [x] 重写`timer_sleep()`，避免busy waiting
-* [x] 把FCFS调度改成优先级调度
+* `thread_mlfqs`为`false`时使用优先级调度，为`true`时使用多级反馈队列调度
+* [x] 实现优先级调度
   * [x] `schedule`应选择高优先级线程
   * [x] 高优先级线程加到`ready_list`时，应抢占
   * [x] 锁、信号量、条件变量应优先唤醒高优先级线程
@@ -11,6 +12,7 @@
   * [x] 需考虑优先级反转，实现优先级捐赠（仅对于锁）
   * 线程不会修改其它线程的优先级
 * [ ] 实现多级反馈队列
+  * 此时优先级不受以下因素影响：优先级捐赠、`thread_create()`、`thread_set_priority()`
 
 ## 重写`timer_sleep()`，避免busy waiting
 
@@ -28,7 +30,7 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 但是27个tests没有一个是关于`timer_sleep()`的，懒得写了。
 
-## 把FCFS调度改成优先级调度
+## 实现优先级调度
 
 ### `schedule`应选择高优先级线程
 
