@@ -81,8 +81,8 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
   * `lock_try_acquire`成功则调用`lock_acquire_success`，失败则直接返回
   * `lock_acquire`会先调用`lock_try_acquire`，成功则返回，失败则`lock_acquire_fail` `sema_down` `lock_acquire_success`三连
 * 三处捐赠改变点：
-  * `lock_acquire_fail`实现`thread`对`lock`的捐赠
-  * `lock_acquire_success`解除`thread`对`lock`的捐赠，实现`lock`对`thread`的捐赠
+  * `lock_acquire_fail`应用`thread`对`lock`的捐赠
+  * `lock_acquire_success`解除`thread`对`lock`的捐赠，应用`lock`对`thread`的捐赠
   * `lock_release`解除`lock`对`thread`的捐赠
 
 ## 实现多级反馈队列
