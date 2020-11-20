@@ -36,11 +36,7 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ### `schedule`应选择高优先级线程
 
-`thread_pop_highest_priority`从传入的`LIST`中找到优先级最高的线程，移除并返回之。
-
-`next_thread_to_run`不再使用`list_pop_front`，以`thread_pop_highest_priority`替代之。
-
-现在`next_thread_to_run`的复杂度从`O(1)`涨到了`O(n)`，`n`为`ready_list`的长度，用堆重新写一下应该能降到`O(lgn)`。
+实现[`heap`](../blob/master/src/threads/heap.c)，然后把`ready_list`改成优先级队列即可。
 
 ### 高优先级线程加到`ready_list`时，应抢占
 
@@ -48,7 +44,7 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ### 锁、信号量、条件变量应优先唤醒高优先级线程
 
-首先是信号量，把`thread_pop_highest_priority`扩展一下就可以复用了。
+首先是信号量，实现`thread_pop_highest_priority`，从传入的`LIST`中找到优先级最高的线程，移除并返回之。
 
 锁调用了信号量，于是自然完成不必修改。
 
