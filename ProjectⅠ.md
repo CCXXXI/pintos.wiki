@@ -11,10 +11,10 @@
   * [x] 当前线程降低自身优先级后，应yield
   * [x] 需考虑优先级反转，实现优先级捐赠（仅对于锁）
   * 线程不会修改其它线程的优先级
-* [ ] 实现多级反馈队列
+* [x] 实现多级反馈队列
   * [x] 此时优先级仅由公式决定，不受其它因素影响
   * [x] 实现定点数运算
-  * [ ] 实现优先级的定时更新
+  * [x] 实现优先级的定时更新
 
 ## 重写`timer_sleep()`，避免busy waiting
 
@@ -102,3 +102,22 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 于是只好写宏，一个微不足道的好处是新增[`.h`文件](../blob/master/src/threads/fixed_point.h)不需要改[`Makefile`](../blob/master/src/Makefile.build)。
 
 ### 实现优先级的定时更新
+
+需要维护的值主要是`nice` `load_avg` `recent_cpu` `priority`，其中`load_avg`为全局变量，其它三个为每个`thread`所持有。
+
+#### `nice`
+
+* 仅由`thread_set_nice`修改
+
+#### `load_avg`
+
+* 每`TIMER_FREQ`，先于`recent_cpu`更新
+
+#### `recent_cpu`
+
+* 每`tick`更新当前线程的`recent_cpu`
+* 每`TIMER_FREQ`更新所有线程的`recent_cpu`，需先更新`load_avg`
+
+#### `priority`
+
+* 每次更新`load_avg`或`recent_cpu`后，更新`priority`
