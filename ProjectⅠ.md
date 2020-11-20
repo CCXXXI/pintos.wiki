@@ -103,6 +103,6 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 如果可以用更高级的语言的话，应该把定点数封装成类，然后写运算符重载，可惜这里只有c可用。
 
-于是只好写宏，一个微不足道的好处是新增[`.h`文件](../blob/master/src/threads/fixed-point.h)不需要改[`Makefile`](../blob/master/src/Makefile.build)。
+于是只好写宏，一个微不足道的好处是新增[`.h`文件](../blob/master/src/threads/fixed_point.h)不需要改[`Makefile`](../blob/master/src/Makefile.build)。
 
 ### 实现优先级的定时更新
