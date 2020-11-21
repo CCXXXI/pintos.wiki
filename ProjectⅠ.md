@@ -14,7 +14,7 @@
 * [x] 实现多级反馈队列
   * [x] 此时优先级仅由公式决定，不受其它因素影响
   * [x] 实现定点数运算
-  * [x] 实现优先级的定时更新
+  * [x] 实现优先级的更新
 
 ## 重写`timer_sleep()`，避免busy waiting
 
@@ -97,7 +97,7 @@
 
 于是只好写宏，一个微不足道的好处是新增[`.h`文件](../blob/master/src/threads/fixed_point.h)不需要改[`Makefile`](../blob/master/src/Makefile.build)。
 
-### 实现优先级的定时更新
+### 实现优先级的更新
 
 需要维护的值主要是`nice` `load_avg` `recent_cpu` `priority`，其中`load_avg`为全局变量，其它三个为每个`thread`所持有。
 
