@@ -18,7 +18,7 @@
 
 ## 重写`timer_sleep()`，避免busy waiting
 
-pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不太适用，还是得用底层的`thread_block`和`thread_unblock`。
+先实现[`heap`](../blob/master/src/threads/heap.c)，之后写调度也能用上。
 
 `struct thread`加个属性`wake_up_time`，表示什么时候醒。
 
@@ -32,7 +32,7 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ### `schedule`应选择高优先级线程
 
-实现[`heap`](../blob/master/src/threads/heap.c)，然后把`ready_list`改成`ready_q`即可。
+把`struct list ready_list`改成`struct heap ready_q`即可。
 
 ### 高优先级线程加到`ready_list`时，应抢占
 
