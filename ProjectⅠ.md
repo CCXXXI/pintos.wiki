@@ -6,7 +6,7 @@
 * `thread_mlfqs`为`false`时使用优先级调度，为`true`时使用多级反馈队列调度
 * [x] 实现优先级调度
   * [x] `schedule`应选择高优先级线程
-  * [x] 高优先级线程加到`ready_list`时，应抢占
+  * [x] 高优先级线程就绪时，应抢占
   * [x] 锁、信号量、条件变量应优先唤醒高优先级线程
   * [x] 当前线程降低自身优先级后，应yield
   * [x] 需考虑优先级反转，实现优先级捐赠（仅对于锁）
@@ -34,7 +34,7 @@
 
 把`struct list ready_list`改成`struct heap ready_q`即可。
 
-### 高优先级线程加到`ready_list`时，应抢占
+### 高优先级线程就绪时，应抢占
 
 `thread_create`中加上`thread_yield`即可。
 
