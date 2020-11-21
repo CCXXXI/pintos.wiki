@@ -20,17 +20,13 @@
 
 pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不太适用，还是得用底层的`thread_block`和`thread_unblock`。
 
-`struct thread`加个属性`wake_up_time`，表示这个线程什么时候醒。
+`struct thread`加个属性`wake_up_time`，表示什么时候醒。
 
-加个`struct list sleep_list`，存所有在睡觉的线程。
+加个`struct heap sleep_q`，存所有在睡觉的线程。
 
-`timer_sleep()`的实现改为【计算并设置`wake_up_time`】【按升序加进`sleep_list`】【`thread_block()`】。
+`timer_sleep()`的实现变成设置`wake_up_time`并`heap_push`进`sleep_q`，然后`thread_block()`。
 
-`timer_interrupt()`里加个检查，判断`sleep_list`队首（睡醒时间最早的那个）是不是该醒了。
-
-可以用堆重写一下以提升性能。
-
-但是27个tests没有一个是关于`timer_sleep()`的，懒得写了。
+`timer_interrupt()`里加个检查，判断`sleep_q`的`heap_top`（睡醒时间最早的那个）是不是该醒了。
 
 ## 实现优先级调度
 
