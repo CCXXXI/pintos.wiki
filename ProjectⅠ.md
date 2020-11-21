@@ -1,4 +1,4 @@
-[文档](../blob/master/doc/WWW/pintos.pdf)称应该有个名为`DESIGNDOC`的纯文本文件来描述改了什么，但我想用markdown。
+[已完成。](../tree/Project%E2%85%A0)
 
 ## 目标
 
