@@ -36,7 +36,7 @@ pintos自带的三种同步原语(`Semaphore` `Lock` `Monitor`)看起来都不�
 
 ### `schedule`应选择高优先级线程
 
-实现[`heap`](../blob/master/src/threads/heap.c)，然后把`ready_list`改成优先级队列即可。
+实现[`heap`](../blob/master/src/threads/heap.c)，然后把`ready_list`改成`ready_q`即可。
 
 ### 高优先级线程加到`ready_list`时，应抢占
 
