@@ -3,7 +3,7 @@
 ### 表现
 
 * 在[`ProjectⅠ`](https://github.com/CCXXXI/pintos/tree/Project%E2%85%A0)的基础上，`~/pintos/src/userprog$ make check`报错
-  * `Kernel PANIC at ../../threads/vaddr.h:88 in vtop(): assertion `is_kernel_vaddr(vaddr)' failed.`
+  * `Kernel PANIC at ../../threads/vaddr.h:88 in vtop(): assertion 'is_kernel_vaddr(vaddr)' failed.`
 * 但[`ORIGINS`](https://github.com/CCXXXI/pintos/tree/ORIGINS)没有这个问题
 
 ### 原因分析
