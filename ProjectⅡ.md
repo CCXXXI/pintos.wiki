@@ -1,15 +1,24 @@
-## 某潜在的bug记录
+## 先修bug
 
 ### 表现
 
-* `~/pintos/src/userprog$ make check`报错
-  * `Run didn't start up properly: no "Pintos booting" message`
-* ???
+* 在[`ProjectⅠ`](https://github.com/CCXXXI/pintos/tree/Project%E2%85%A0)的基础上，`~/pintos/src/userprog$ make check`报错
   * `Kernel PANIC at ../../threads/vaddr.h:88 in vtop(): assertion `is_kernel_vaddr(vaddr)' failed.`
+* 但[`ORIGINS`](https://github.com/CCXXXI/pintos/tree/ORIGINS)没有这个问题
 
-### 原因分析兼复现方法
+### 原因分析
 
-* 在`src/`或更高层的目录下`make clean`
+* 使用二分法检查，发现了出乎意料的结果
+  * [这时](https://github.com/CCXXXI/pintos/commit/b9abb072960f2a04eaf89efb4ec865206328e997)的结果和[`ORIGINS`](https://github.com/CCXXXI/pintos/tree/ORIGINS)是一致的
+  * 下一次commit，也就是[这次](https://github.com/CCXXXI/pintos/commit/2022bf521ad0f462cf3e8c984ad742a33a898e1e)之后，会出现上述报错
+* 继续追踪，发现了这个调用链
+  * `sema_up`的最后调用了`thread_yield`（`ProjectⅠ`加的），为了实现优先级调度
+  * `thread_yield`调用了`schedule`，为了实现调度
+  * `schedule`调用了`thread_schedule_tail`，来完成调度过程
+  * `thread_schedule_tail`会调用`process_activate`，这个是被`#ifdef USERPROG`控制的，所以在`ProjectⅡ`才出问题
+  * `process_activate`用于将指定页表设置为`active`，会调用`vtop`
+  * `vtop`断言此页表地址是`kernel virtual address`
+  * 断言不通过
 
 ### 解决方案
 
