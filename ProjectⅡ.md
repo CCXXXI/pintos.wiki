@@ -5,7 +5,7 @@
 * `~/pintos/src/userprog$ make check`报错
 * `Run didn't start up properly: no "Pintos booting" message`
 
-### 原因分析与复现方法
+### 原因分析兼复现方法
 
 * 在`src/`或更高层的目录下`make clean`
 
