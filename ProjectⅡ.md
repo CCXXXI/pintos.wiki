@@ -25,3 +25,8 @@
 * 问题在于`sema_up`在不合适的时机调用了`thread_yield`
   * 增加全局变量`ready_to_run`，`main`开始时设为`false`，`run_task`准备就绪时设为`true`
   * `sema_up`仅在`ready_to_run`设为`true`时调用`thread_yield`
+
+### 另一种解决方案
+
+* 跳过`ProjectⅠ`直接写`ProjectⅡ`也是可行的，所以可以从[`ORIGINS`](https://github.com/CCXXXI/pintos/tree/ORIGINS)创建新分支来解决`ProjectⅠ`引入的bug
+  * 但我想完成能同时通过两者的代码
