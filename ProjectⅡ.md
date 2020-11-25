@@ -28,5 +28,5 @@
 
 ### 另一种解决方案
 
-* 跳过`ProjectⅠ`直接写`ProjectⅡ`也是可行的，所以可以从[`ORIGINS`](https://github.com/CCXXXI/pintos/tree/ORIGINS)创建新分支来解决`ProjectⅠ`引入的bug
+* 跳过`ProjectⅠ`直接写`ProjectⅡ`也是可行的，所以可以从[`ORIGINS`](https://github.com/CCXXXI/pintos/tree/ORIGINS)创建新分支来绕过`ProjectⅠ`引入的bug
   * 但我想完成能同时通过两者的代码
