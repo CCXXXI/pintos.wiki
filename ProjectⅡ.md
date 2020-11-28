@@ -16,9 +16,10 @@
   * `thread_yield`调用了`schedule`，为了实现调度
   * `schedule`调用了`thread_schedule_tail`，来完成调度过程
   * `thread_schedule_tail`会调用`process_activate`，这个是被`#ifdef USERPROG`控制的，所以在`ProjectⅡ`才出问题
-  * `process_activate`用于将指定页表设置为`active`，会调用`vtop`
-  * `vtop`断言此页表地址是`kernel virtual address`
-  * 断言不通过
+  * `process_activate`会调用`pagedir_activate`来将当前进程的页表设置为`active`
+  * `pagedir_activate`会调用`vtop`来把虚拟地址转换为物理地址
+  * `vtop`通过调用`is_kernel_vaddr`断言此页表地址是`kernel virtual address`
+  * `is_kernel_vaddr`的断言不通过
 
 ### 解决方案
 
