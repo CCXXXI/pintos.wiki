@@ -34,4 +34,21 @@
 
 ## 目标
 
-* [ ] todo
+* [ ] 参数传递
+* [ ] 用户内存访问
+* [ ] 系统调用
+  * [ ] `exit`
+  * [ ] `write`
+  * [ ] `wait`
+  * [ ] `halt`
+  * [ ] `exec`
+  * [ ] `create`
+  * [ ] `remove`
+  * [ ] `open`
+  * [ ] `filesize`
+  * [ ] `read`
+  * [ ] `seek`
+  * [ ] `tell`
+  * [ ] `close`
+* [ ] 进程终止信息
+* [ ] 执行中文件不可写入
