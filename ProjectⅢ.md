@@ -4,7 +4,8 @@
 * [ ] `Supplemental Page Table`
 * [ ] `Frame Table`
 * [ ] `stack growth`
-* [ ] `stack growth`
+* [ ] `mapped files`
+* [ ] `swap`
 
 ## 完成`ProjectⅡ`
 
