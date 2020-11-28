@@ -19,7 +19,7 @@
   * `process_activate`会调用`pagedir_activate`来将当前进程的页表设置为`active`
   * `pagedir_activate`会调用`vtop`来把虚拟地址转换为物理地址
   * `vtop`通过调用`is_kernel_vaddr`断言此页表地址是`kernel virtual address`
-  * `is_kernel_vaddr`的断言不通过
+  * 断言失败
 
 ### 解决方案
 
