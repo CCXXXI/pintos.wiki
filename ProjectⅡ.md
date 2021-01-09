@@ -80,6 +80,8 @@
 
 ### `write`
 
+* 若`fd == STDOUT_FILENO`，直接调用`putbuf`即可
+
 ### `wait`
 
 ### `halt`
