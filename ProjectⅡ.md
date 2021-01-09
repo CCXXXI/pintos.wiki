@@ -35,7 +35,7 @@
 ## 目标
 
 * [x] 参数传递
-* [ ] 用户内存访问
+* [x] 用户内存访问
 * [ ] 系统调用
   * [ ] `exit`
   * [ ] `write`
@@ -60,6 +60,11 @@
   * 栈的布局在[文档](../blob/master/doc/WWW/pintos.pdf)的`3.5.1  Program Startup Details`节有详细描述
 
 ## 用户内存访问
+
+* 对于用户提供的指针`ptr`，在解引用前，必须先检查：
+  * `ptr != NULL`
+  * `is_user_vaddr(ptr)`
+  * `pagedir_get_page(thread_current()->pagedir, ptr) != NULL`
 
 ## 系统调用
 
