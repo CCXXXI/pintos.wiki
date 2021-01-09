@@ -66,6 +66,8 @@
   * `is_user_vaddr(ptr)`
   * `pagedir_get_page(thread_current()->pagedir, ptr) != NULL`
 * 任意检查不通过则中止用户进程，`exit_code`设为`-1`
+* 如果通过该指针访问的是超过`1B`的空间，则整段内存都应检查合法性
+  * 只需要检查首尾和中间每页即可
 
 ## 系统调用
 
