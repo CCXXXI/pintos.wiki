@@ -65,6 +65,7 @@
   * `ptr != NULL`
   * `is_user_vaddr(ptr)`
   * `pagedir_get_page(thread_current()->pagedir, ptr) != NULL`
+* 任意检查不通过则中止用户进程，`exit_code`设为`-1`
 
 ## 系统调用
 
