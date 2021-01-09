@@ -37,7 +37,7 @@
 * [x] 参数传递
 * [x] 用户内存访问
 * [ ] 系统调用
-  * [ ] `exit`
+  * [x] `exit`
   * [ ] `write`
   * [ ] `wait`
   * [ ] `halt`
@@ -73,6 +73,8 @@
 * `syscall_handler`中，检测参数合法性，转发至对应函数，若有返回值，存至`eax`
 
 ### `exit`
+
+* `struct thread`中增加`exit_code`，设置当前进程的`exit_code`后调用`thread_exit`即可
 
 ### `write`
 
