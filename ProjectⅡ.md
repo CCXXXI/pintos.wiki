@@ -55,7 +55,9 @@
 
 ## 参数传递
 
-* 
+* `process_execute`和`start_process`中，从`file_name`中分离出`cmd`
+* `start_process`中，在`load`成功后，设置栈以实现参数传递
+  * 栈的布局在[文档](../blob/master/doc/WWW/pintos.pdf)的`3.5.1  Program Startup Details`节有详细描述
 
 ## 用户内存访问
 
