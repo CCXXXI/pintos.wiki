@@ -90,6 +90,11 @@
 
 ### `exec`
 
+* `pid_t pid = process_execute(cmd_line)`
+* 然后并不能直接返回`pid`，执行成功与否要在`start_process`中确定
+* `process_execute`中，返回之前设置父子进程关系，保存在`struct process`中
+* 之后父进程就可以通过返回的`pid`得到子进程的`struct process`，在其中加个`struct semaphore sema`，父进程挂在上面，子进程在确定执行成功与否后，设置自身状态（也保存在`struct process`中），唤醒父进程
+
 ### `wait`
 
 * `wait`实现比较复杂，但不写大多数测试点过不了，可以临时写成`timer_sleep(TIMER_FREQ)`
