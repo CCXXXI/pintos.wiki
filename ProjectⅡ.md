@@ -86,7 +86,8 @@
 
 ### `write`
 
-* 若`fd == STDOUT_FILENO`，直接调用`putbuf`即可
+* 若`fd == STDOUT_FILENO`，调用`putbuf`（完成这个就可以做一些基本的测试了）
+* 否则调用`file_write`（在`open`之后再实现）
 
 ### `exec`
 
