@@ -39,9 +39,9 @@
 * [ ] 系统调用
   * [x] `exit`
   * [ ] `write`
+  * [ ] `exec`
   * [ ] `wait`
   * [x] `halt`
-  * [ ] `exec`
   * [ ] `create`
   * [ ] `remove`
   * [ ] `open`
@@ -85,13 +85,13 @@
 
 * 若`fd == STDOUT_FILENO`，直接调用`putbuf`即可
 
+### `exec`
+
 ### `wait`
 
 ### `halt`
 
 * 直接调用`shutdown_power_off`即可
-
-### `exec`
 
 ### `create`
 
