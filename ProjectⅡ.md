@@ -47,7 +47,7 @@
   * [x] `open`
   * [x] `filesize`
   * [x] `read`
-  * [ ] `seek`
+  * [x] `seek`
   * [ ] `tell`
   * [ ] `close`
 * [x] 进程终止信息
@@ -128,6 +128,8 @@
 * 否则调用`file_read`
 
 ### `seek`
+
+* 调用`file_seek`
 
 ### `tell`
 
