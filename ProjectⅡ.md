@@ -39,7 +39,7 @@
 * [ ] 系统调用
   * [x] `exit`
   * [ ] `write`
-  * [ ] `exec`
+  * [x] `exec`
   * [ ] `wait`
   * [x] `halt`
   * [ ] `create`
@@ -96,7 +96,7 @@
 
 ### `halt`
 
-* 直接调用`shutdown_power_off`即可
+* 调用`shutdown_power_off`
 
 ### `create`
 
