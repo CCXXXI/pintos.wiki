@@ -40,7 +40,7 @@
   * [x] `exit`
   * [ ] `write`
   * [ ] `wait`
-  * [ ] `halt`
+  * [x] `halt`
   * [ ] `exec`
   * [ ] `create`
   * [ ] `remove`
@@ -87,6 +87,8 @@
 ### `wait`
 
 ### `halt`
+
+* `shutdown_power_off()`
 
 ### `exec`
 
