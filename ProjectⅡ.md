@@ -83,6 +83,7 @@
 
 * 每个`struct thread`创建时，分配一个对应的`struct process`
 * `struct process`中保存`exit_code`，设置当前进程的`exit_code`后调用`thread_exit`即可
+  * `exit_code`应初始为`-1`，这样就不用每次异常退出时都设一次`-1`了
 
 ### `write`
 
