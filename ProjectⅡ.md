@@ -43,7 +43,7 @@
   * [x] `wait`
   * [x] `halt`
   * [x] `create`
-  * [ ] `remove`
+  * [x] `remove`
   * [ ] `open`
   * [ ] `filesize`
   * [ ] `read`
@@ -110,6 +110,8 @@
 * 调用`filesys_create`
 
 ### `remove`
+
+* 调用`filesys_remove`
 
 ### `open`
 
