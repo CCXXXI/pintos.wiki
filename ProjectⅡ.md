@@ -42,7 +42,7 @@
   * [x] `exec`
   * [x] `wait`
   * [x] `halt`
-  * [ ] `create`
+  * [x] `create`
   * [ ] `remove`
   * [ ] `open`
   * [ ] `filesize`
