@@ -48,7 +48,7 @@
   * [x] `filesize`
   * [x] `read`
   * [x] `seek`
-  * [ ] `tell`
+  * [x] `tell`
   * [ ] `close`
 * [x] 进程终止信息
 * [ ] 执行中文件不可写入
@@ -132,6 +132,8 @@
 * 调用`file_seek`
 
 ### `tell`
+
+* 调用`file_tell`
 
 ### `close`
 
