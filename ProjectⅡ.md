@@ -151,6 +151,7 @@
 ## 执行中文件不可写入
 
 * 加载成功后`filesys_open`并`file_deny_write`自己的可执行文件，退出时`file_allow_write`并`file_close`
+  * 若加载失败，则退出时无需处理
 
 ## 然而bug没修完
 
