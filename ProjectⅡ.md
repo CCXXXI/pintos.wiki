@@ -72,7 +72,8 @@
 ## 系统调用
 
 * 共13个系统调用，实现13个同名函数，参数与返回值各自声明为合适的类型
-* `syscall_handler`中，检测参数合法性，转发至对应函数，若有返回值，存至`eax`
+* `syscall_handler`中，检测参数合法性，转发至对应函数，保存返回值（若有）
+  * 参数与返回值的传递格式约定见[文档](../blob/master/doc/WWW/pintos.pdf)的`3.5 80x86 Calling Convention`节
 
 ### `exit`
 
