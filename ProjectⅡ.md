@@ -153,7 +153,7 @@
 
 ### 表现
 
-* `thread_current()`中时有`assertion `is_thread(t)' failed`，但无法稳定复现
+* `thread_current()`中时有`assertion 'is_thread(t)' failed`，但无法稳定复现
 
 ### 原因分析
 
