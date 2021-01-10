@@ -38,7 +38,7 @@
 * [x] 用户内存访问
 * [ ] 系统调用
   * [x] `exit`
-  * [ ] `write`
+  * [x] `write`
   * [x] `exec`
   * [x] `wait`
   * [x] `halt`
