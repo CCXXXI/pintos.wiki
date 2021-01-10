@@ -46,7 +46,7 @@
   * [x] `remove`
   * [x] `open`
   * [x] `filesize`
-  * [ ] `read`
+  * [x] `read`
   * [ ] `seek`
   * [ ] `tell`
   * [ ] `close`
@@ -123,6 +123,9 @@
 * 调用`file_length`
 
 ### `read`
+
+* 若`fd == STDIN_FILENO`，调用`input_getc`
+* 否则调用`file_read`
 
 ### `seek`
 
