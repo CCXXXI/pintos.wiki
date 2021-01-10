@@ -51,7 +51,7 @@
   * [x] `tell`
   * [x] `close`
 * [x] 进程终止信息
-* [ ] 执行中文件不可写入
+* [x] 执行中文件不可写入
 
 ## 参数传递
 
@@ -145,3 +145,5 @@
 * `process_exit`中以指定格式输出终止信息即可
 
 ## 执行中文件不可写入
+
+* 加载成功后`filesys_open`并`file_deny_write`自己的可执行文件，退出时`file_allow_write`并`file_close`
