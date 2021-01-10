@@ -88,7 +88,7 @@
 
 ### `halt`
 
-* 直接调用`shutdown_power_off()`即可
+* 直接调用`shutdown_power_off`即可
 
 ### `exec`
 
