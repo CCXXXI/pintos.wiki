@@ -92,6 +92,8 @@
 
 ### `wait`
 
+* `wait`实现比较复杂，但不写大多数测试点过不了，可以临时写成`timer_sleep(TIMER_FREQ)`
+
 ### `halt`
 
 * 直接调用`shutdown_power_off`即可
