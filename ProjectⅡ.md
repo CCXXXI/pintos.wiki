@@ -44,7 +44,7 @@
   * [x] `halt`
   * [x] `create`
   * [x] `remove`
-  * [ ] `open`
+  * [x] `open`
   * [ ] `filesize`
   * [ ] `read`
   * [ ] `seek`
@@ -114,6 +114,8 @@
 * 调用`filesys_remove`
 
 ### `open`
+
+* 调用`filesys_open`，返回的`struct file *`需要映射成`int fd`，哈希表或者平衡树之类的实现大概比较高效，简单一点存成个链表也能用
 
 ### `filesize`
 
