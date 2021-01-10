@@ -56,6 +56,7 @@
 ## 参数传递
 
 * `process_execute`和`start_process`中，从`file_name`中分离出`cmd`
+  * 注意`strtok_r`会修改传入的字符串，应该把作为`const char *`的`file_name`复制一份再把副本传进去
 * `start_process`中，在`load`成功后，设置栈以实现参数传递
   * 栈的布局在[文档](../blob/master/doc/WWW/pintos.pdf)的`3.5.1  Program Startup Details`节有详细描述
   * `esp`需要作为多种不同类型参与运算，且实际的值相同，写成`union`比较优雅
