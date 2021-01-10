@@ -148,3 +148,17 @@
 ## 执行中文件不可写入
 
 * 加载成功后`filesys_open`并`file_deny_write`自己的可执行文件，退出时`file_allow_write`并`file_close`
+
+## 然而bug没修完
+
+### 表现
+
+* `thread_current()`中时有`assertion `is_thread(t)' failed`，但无法稳定复现
+
+### 原因分析
+
+* 推测为`ProjectⅠ`时的调度实现有问题，但无法稳定复现的bug太难分析了
+
+### 解决方案
+
+* 暂且未知
