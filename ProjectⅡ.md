@@ -76,6 +76,7 @@
   * 要加上`static`，另外实现当然是不同的
 * `syscall_handler`中，检测参数合法性，转发至对应函数，保存返回值（若有）
   * 参数与返回值的传递格式约定见[文档](../blob/master/doc/WWW/pintos.pdf)的`3.5 80x86 Calling Convention`节
+  * 其它有些地方也需要检测合法性，写个类似`ASSERT`的宏比较好
 
 ### `exit`
 
