@@ -71,7 +71,8 @@
 
 ## 系统调用
 
-* 共13个系统调用，实现13个同名函数，参数与返回值各自声明为合适的类型
+* 共13个系统调用，实现13个同名函数，声明同[`lib/user/syscall.h`](../blob/master/src/lib/user/syscall.h)
+  * 要加上`static`，另外实现当然是不同的
 * `syscall_handler`中，检测参数合法性，转发至对应函数，保存返回值（若有）
   * 参数与返回值的传递格式约定见[文档](../blob/master/doc/WWW/pintos.pdf)的`3.5 80x86 Calling Convention`节
 
